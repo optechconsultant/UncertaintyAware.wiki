@@ -1,5 +1,5 @@
 ### Home
-* [README](README)
+* [Home](Home)
 * [System Architecture](System-Architecture)
 
 ### Architecture
