@@ -1,39 +1,19 @@
 # ConformalGuard
 
-> Middleware that sits between an application and its language model. It scores answers for risk and decides if they pass, need review, or should be flagged. It doesn't prove an answer is true. It just catches answers that look unusual compared to trusted data.
+ConformalGuard is a middleware layer that sits between an application and its language model. It scores LLM outputs for risk and routes them (PASS, REVIEW, FLAG) based on historical calibration data. It does not evaluate truth; it evaluates conformity to trusted patterns.
 
----
+## Current Status
+**Phase:** Architecture & Design  
+**Objective:** Define the non-conformity scoring math, system architecture, and evaluation strategy before implementation begins.
 
-### 01 / START HERE
-If you are new, read these in order:
-1. [System Architecture](architecture/system-architecture)
-2. [Scoring Design](design/scoring-design)
-3. [Scorer Architecture](architecture/nonconformity-architecture)
-4. [Calibration](design/calibration-design)
-5. [Evaluation Plan](research/evaluation-plan)
+## Core Principles
+Before reading the technical documentation in the sidebar, understand these three operational rules:
 
-<br>
+1. **The Scorer is dumb:** It only calculates a mathematical distance between a new answer and past trusted answers. It makes no decisions.
+2. **The Flagger routes:** It compares the raw score against a pre-computed threshold (loaded from `pipeline_state.json`) and executes the routing decision.
+3. **Calibration is offline:** Thresholds are calculated periodically on a trusted baseline dataset, never at runtime.
 
-### 02 / ARCHITECTURE & DESIGN
-Details on the pipeline and modules.
-- [System Architecture](architecture/system-architecture)
-- [Nonconformity Scorer](architecture/nonconformity-architecture)
-- [Scoring Design](design/scoring-design)
-- [Calibration](design/calibration-design)
-
-<br>
-
-### 03 / LOGS & DECISIONS
-Records of what we chose and why.
-- [Open Decisions](OPEN_DECISIONS)
-- [Design Log](DESIGN_LOG)
-- [ADR 001: Scoring Strategy](adr/ADR-001-scoring-strategy)
-- [ADR 002: Calibration Method](adr/ADR-002-calibration-method)
-
-<br>
-
-### 04 / DIAGRAMS & RESEARCH
-Visuals and testing plans.
-- [System Overview](diagrams/system-overview)
-- [Nonconformity Scorer Flow](diagrams/nonconformity-scorer-flow)
-- [Evaluation Plan](research/evaluation-plan)
+## Key Entry Points
+- To understand the pipeline flow: [System Architecture](architecture/system-architecture)
+- To understand the math: [Scoring Design](design/scoring-design)
+- To see the visual layout: [System Overview Diagram](diagrams/system-overview)
