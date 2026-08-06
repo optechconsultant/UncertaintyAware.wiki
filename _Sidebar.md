@@ -1,24 +1,23 @@
-### Home
+### Main
 * [Home](Home)
-* [System Architecture](System-Architecture)
 
 ### Architecture
-* [System Architecture](system-architecture)
-* [Nonconformity Scorer](nonconformity-architecture)
+* [System Architecture](architecture/system-architecture)
+* [Nonconformity Scorer](architecture/nonconformity-architecture)
 
 ### Design
-* [Scoring Design](scoring-design)
-* [Calibration](calibration-design)
+* [Scoring Design](design/scoring-design)
+* [Calibration](design/calibration-design)
 
 ### Diagrams
-* [System Overview](system-overview)
-* [Nonconformity Scorer Flow](nonconformity-scorer-flow)
+* [System Overview](diagrams/system-overview)
+* [Nonconformity Scorer Flow](diagrams/nonconformity-scorer-flow)
 
 ### Research
-* [Evaluation Plan](evaluation-plan)
+* [Evaluation Plan](research/evaluation-plan)
 
 ### Logs & Decisions
 * [Open Decisions](OPEN_DECISIONS)
 * [Design Log](DESIGN_LOG)
-* [ADR 001: Scoring Strategy](ADR-001-scoring-strategy)
-* [ADR 002: Calibration Method](ADR-002-calibration-method)
+* [ADR 001: Scoring Strategy](adr/ADR-001-scoring-strategy)
+* [ADR 002: Calibration Method](adr/ADR-002-calibration-method)
