@@ -1,5 +1,3 @@
-# System architecture
-
 ## What the system does
 
 An application asks an LLM a question. ConformalGuard receives the answer and some details about the request. It gives the answer a score between `0` and `1`, then uses saved rules to return `PASS`, `REVIEW`, or `FLAG`.
