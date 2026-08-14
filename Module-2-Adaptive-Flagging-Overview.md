@@ -5,13 +5,13 @@ flowchart TD
     A --> D[Confidence Band Policy]
 ```
 1. Out Of Domain Detector :
-	Used to Detect if the input query belongs to the same domain of the middle-ware trained or not
+	Used to Detect if the input query belongs to the same domain that the middle-ware has trained or not.
 2. Hard Threshold Policy:
 	1. Used when the user wants only 1 outcome as either pass or Flag
-	2. If this policy is executed then the below given Confidence Band Policy is not used.(To reduce the time complexity of the overall program)
+	2. If this policy is executed then the below given Confidence Band Policy is not used.
 3. Confidence Band Policy:
-    1.	Used when the user want the outcome as either Pass ,Flag or review
-    2.	if the Confidence Band Policy is used the Hard Threshold Policy will not be used
+    1.	This is used when the consumer of the middleware needs to review the outcomes that are ambiguous because they are not 100% right or wrong. These would be the scores that typically fall in the window of uncertainty.
+    2.	If the Confidence Band Policy is used, the Hard Threshold Policy will not be used
 ```mermaid
 flowchart TD
     A[drift_detector.py] --> B[KS test<br/>implementation]
