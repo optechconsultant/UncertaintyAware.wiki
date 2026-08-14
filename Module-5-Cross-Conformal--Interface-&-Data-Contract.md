@@ -1,4 +1,4 @@
-# Input and Output
+#  Interface & Data Contract
 
 ```mermaid
 flowchart LR
