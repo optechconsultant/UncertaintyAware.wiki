@@ -9,5 +9,5 @@ Out-Of-Domain Detector:
 5.	Calculate the magnitude of the centroid
 6.	Calculate the cosine similarity
 7.	Cosine distance=1-cosine similarity
-		Now if the distance < OOD Threshold then I need to return OutOfDomain
+		Now if the distance > OOD Threshold then I need to return OutOfDomain
  
