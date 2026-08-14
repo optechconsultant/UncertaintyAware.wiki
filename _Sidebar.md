@@ -50,10 +50,15 @@
 
 ### Module 5 — Cross-Conformal
 * [Overview](Module-5-Cross-Conformal-Overview)
+* [Scope & Responsibilities](Module-5-Cross-Conformal-Scope-and-Responsibilities)
 * [Cross-Conformal Method](Module-5-Cross-Conformal-Cross-Conformal-Method)
 * [Fold Management](Module-5-Cross-Conformal-Fold-Management)
 * [Stability Analysis](Module-5-Cross-Conformal-Stability-Analysis)
+* [Input and Output](Module-5-Cross-Conformal-Input-and-Output)
+* [Real-Data Validation](Module-5-Cross-Conformal-Real-Data-Validation)
+* [Fault Handling](Module-5-Cross-Conformal-Fault-Handling)
 * [Evaluation](Module-5-Cross-Conformal-Evaluation)
+* [Open Decisions](Module-5-Cross-Conformal-Open-Decisions)
 
 ### Research & Validation
 * [Experimental Methodology](Research-and-Validation-Experimental-Methodology)
