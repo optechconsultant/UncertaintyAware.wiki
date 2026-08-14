@@ -48,17 +48,7 @@
 * [Dashboard](Module-4-Orchestrator-and-Dashboard-Dashboard)
 * [State Management](Module-4-Orchestrator-and-Dashboard-State-Management)
 
-### Module 5 — Cross-Conformal
-* [Overview](Module-5-Cross-Conformal-Overview)
-* [Scope & Responsibilities](Module-5-Cross-Conformal-Scope-and-Responsibilities)
-* [Cross-Conformal Method](Module-5-Cross-Conformal-Cross-Conformal-Method)
-* [Operational Modes](Module-5-Cross-Conformal-Operational-Modes)
-* [Stability Analysis](Module-5-Cross-Conformal-Stability-Analysis)
-* [Interface & Data Contract](Module-5-Cross-Conformal-Interface-and-Data-Contract)
-* [Inference](Module-5-Cross-Conformal-Inference)
-* [Fault Handling](Module-5-Cross-Conformal-Fault-Handling)
-* [Evaluation](Module-5-Cross-Conformal-Evaluation)
-* [Open Decisions](Module-5-Cross-Conformal-Open-Decisions)
+
 
 ### Research & Validation
 * [Experimental Methodology](Research-and-Validation-Experimental-Methodology)
