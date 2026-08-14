@@ -206,10 +206,9 @@ KS-Drift-Detector
 flowchart TD
 
     A[User Query] --> B[LLM]
-    B --> C[model_output]
+    B --> M1[Module 1<br/>Non-Conformity Scorer]
 
-    M1[Module 1<br/>Non-Conformity Scorer]
-
+    M1 --> C[model_output]
     M1 --> S[Non-Conformity Score]
     M1 --> OT[OOD Threshold]
     M1 --> CT[Conformal Threshold]
@@ -224,11 +223,20 @@ flowchart TD
     M2 --> OOD[OOD Status]
     M2 --> DEC[Decision<br/>PASS / REVIEW / FLAG]
     M2 --> ALPHA[Alpha]
-    M2 --> DRIFT[Drift Detector]
 
-    DRIFT --> KS[KS Drift Detector]
+    M2 --> RWD[Rolling Window<br/>Drift Detector]
+    M2 --> KS[KS Drift Detector]
 
-    KS --> STATUS{Drift?}
+    RWD --> RD{Rolling Window<br/>Drift?}
+    KS --> KD{KS Drift?}
+
+    RD -->|NO| COMBINE[Combine Drift Status]
+    RD -->|YES| COMBINE
+
+    KD -->|NO| COMBINE
+    KD -->|YES| COMBINE
+
+    COMBINE --> STATUS{Any Drift?}
 
     STATUS -->|NO| FINAL[Final Decision]
     STATUS -->|YES| FLAG[FLAG + DRIFT]
