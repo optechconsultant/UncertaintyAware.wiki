@@ -23,12 +23,13 @@
 
 ### Module 2 — Adaptive Flagging
 * [Overview](Module-2-Adaptive-Flagging-Overview)
-* [Decision Policies](Module-2-Adaptive-Flagging-Decision-Policies)
-* [PASS / REVIEW / FLAG](Module-2-Adaptive-Flagging-PASS-REVIEW-FLAG)
-* [OOD Detection](Module-2-Adaptive-Flagging-OOD-Detection)
-* [Drift Detection](Module-2-Adaptive-Flagging-Drift-Detection)
-* [Recalibration Trigger](Module-2-Adaptive-Flagging-Recalibration-Trigger)
-* [Evaluation](Module-2-Adaptive-Flagging-Evaluation)
+* [Input and Output](Module-2-Adaptive-Flagging-input-and-output)
+* [OOD Detector](Module-2-Out-of-Domain-Detector)
+* [Hard Threshold Policy](Module-2-Adaptive-Flagging-Hard-Threshold-Policy)
+* [PASS / REVIEW / FLAG](Module-2-Adaptive-Flagging-Confidence-band-policy)
+* [Drift Detection](Module-2-Adaptive-Flagging-Rolling-window-policy)
+* [Recalibration Trigger](Module-2-Adaptive-Flagging-ACI-Recalibrator)
+
 
 ### Module 3 — Provenance Logger
 * [Overview](Module-3-Provenance-Logger-Overview)
