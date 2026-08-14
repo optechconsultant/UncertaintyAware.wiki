@@ -1,7 +1,9 @@
+```mermaid
 flowchart TD
     A[Flagger.py] --> B[Out Of Domain Detector]
     A --> C[Hard Threshold Policy]
     A --> D[Confidence Band Policy]
+```
 Out Of Domain Detector :
 	Used to Detect if the input query belongs to the same domain of the middle-ware trained or not
 Hard Threshold Policy:
@@ -10,10 +12,12 @@ Hard Threshold Policy:
 Confidence Band Policy:
 1.	Used when the user want the outcome as either Pass ,Flag or review
 2.	if the Confidence Band Policy is used the Hard Threshold Policy will not be used
+```mermaid
 flowchart TD
     A[drift_detector.py] --> B[KS test<br/>implementation]
     A --> C[ACI recalibration<br/>loop]
     A --> D[Rolling window<br/>state management]
+```
 Rolling window policy:
 	Maintains a deque of last N flag outcomes. If recent flag rate > limit returns FLAGGED_DRIFT even for a query that would individually pass
 ACI recalibrator:
