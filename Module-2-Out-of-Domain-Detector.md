@@ -1,6 +1,6 @@
 **Goal:** Determine whether an incoming user query belongs to the domain on which the system was calibrated.<br>
-** How OOD Detector works:** <br>
-    1. The OOD Inputs consist of the incoming user query, the current centroid, and the current OOD threshold. <br>
+**How OOD Detector works:**
+<br>1. The OOD Inputs consist of the incoming user query, the current centroid, and the current OOD threshold. <br>
     2. The system calculates the distance between the query and the current centroid. <br>
     3. The calculated distance is evaluated against the OOD detection condition. <br>
     4. Based on the condition, the system determines the OOD status of the query. <br>
