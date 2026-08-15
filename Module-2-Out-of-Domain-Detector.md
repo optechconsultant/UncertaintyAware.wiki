@@ -66,6 +66,38 @@ The detailed OOD distance calculation explains how the system converts an incomi
 **High-Level OOD Threshold and Centroid Update** 
 <br>
      This below flowchart describes how the system continuously updates the OOD threshold and centroid using information collected from in-domain queries. For each in-domain query, both the cosine distance and the query embedding are stored. Once 500 in-domain queries have been collected, the stored values are used to calculate a new OOD threshold and a new centroid.<br>
+**FLOW:**
+<br> 1.The system receives the OOD status from the OOD detection process.
+<br> 2.If the query is OUT-OF-DOMAIN, its distance and query embedding are not stored, and the system continues inference.
+<br> 3.If the query is IN-DOMAIN, its cosine distance and query embedding are stored, and the in-domain query counter is incremented.
+<br> 4.The system checks whether 500 in-domain queries have been collected.
+<br> 5.If fewer than 500 queries have been collected, inference continues using the current OOD threshold and current centroid.
+<br> 6.Once 500 in-domain queries are collected, the stored distances and query embeddings are used to calculate the new OOD threshold and new centroid. The updated values are then used for subsequent inference. Reset System Check Counter to Zero.
 
+```mermaid
+   flowchart TD
+    A["OOD Status"]
+    B{"Is the Query IN-DOMAIN?"}
+    C["Continue Inference"]
+    D["Store Cosine Distance<br/>and Query Embedding"]
+    E["Increment In-Domain Query Counter"]
+    F{"500 In-Domain Queries Collected?"}
+    G["Calculate New OOD Threshold<br/>and New Centroid"]
+    H["Update OOD Threshold<br/>and Centroid"]
+    I["Reset System Check Counter to Zero"]
+    J["Reset Stored Distances<br/>and Query Embeddings"]
+    K["Continue Inference Using<br/>Current Centroid and OOD Threshold"]
 
+    A --> B
+    B -->|No| C
+    B -->|Yes| D
+    D --> E
+    E --> F
+    F -->|No| K
+    F -->|Yes| G
+    G --> H
+    H --> I
+    I --> J
+    J --> K
+``` 
 
