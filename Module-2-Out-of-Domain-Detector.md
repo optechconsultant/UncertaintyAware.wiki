@@ -62,3 +62,10 @@ The detailed OOD distance calculation explains how the system converts an incomi
     I --> J
     J --> K
 ```
+
+**High-Level OOD Threshold and Centroid Update** 
+<br>
+     This below flowchart describes how the system continuously updates the OOD threshold and centroid using information collected from in-domain queries. For each in-domain query, both the cosine distance and the query embedding are stored. Once 500 in-domain queries have been collected, the stored values are used to calculate a new OOD threshold and a new centroid.<br>
+
+
+
