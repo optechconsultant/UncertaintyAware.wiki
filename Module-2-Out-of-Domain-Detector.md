@@ -101,3 +101,39 @@ The detailed OOD distance calculation explains how the system converts an incomi
     J --> K
 ``` 
 
+**Detailed OOD Threshold and Centroid Calculation.**
+<br>1. Retrieve the 500 stored cosine distances.
+<br>2. Sort the distances.
+<br>3. Calculate the 95th percentile.
+<br>4. Set that value as the new OOD threshold.
+<br>5. Retrieve the 500 stored query embeddings.
+<br>6. Calculate the mean of the query embeddings.
+<br>7. Set that mean as the new centroid.
+<br>8.Update the current threshold and centroid with new threshold and centroid. 
+
+```mermain
+flowchart TD
+    A["500 In-Domain Queries Collected"]
+
+    B["Retrieve Stored Cosine Distances"]
+    C["Sort the 500 Cosine Distances"]
+    D["Calculate 95th Percentile"]
+    E["New OOD Threshold"]
+
+    F["Retrieve Stored Query Embeddings"]
+    G["Calculate Mean of 500 Query Embeddings"]
+    H["New OOD Centroid"]
+
+    I["Update OOD State"]
+
+    A --> B
+    B --> C
+    C --> D
+    D --> E
+    E --> I
+
+    A --> F
+    F --> G
+    G --> H
+    H --> I
+```
