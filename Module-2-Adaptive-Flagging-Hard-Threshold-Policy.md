@@ -7,3 +7,13 @@ Hard Threshold Policy:
         else:
 	        return flag
 
+```mermaid
+   flowchart TD
+    A["Non-conformity Score"] --> C["Compare Score with q̂"]
+    B["Conformal Threshold q̂"] --> C
+
+    C --> D{"Score ≤ q̂?"}
+
+    D -->|YES| E["PASS"]
+    D -->|NO| F["FLAG"]
+```
