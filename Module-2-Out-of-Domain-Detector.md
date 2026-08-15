@@ -111,7 +111,7 @@ The detailed OOD distance calculation explains how the system converts an incomi
 <br>7. Set that mean as the new centroid.
 <br>8.Update the current threshold and centroid with new threshold and centroid. 
 
-```mermain
+``` mermaid
 flowchart TD
     A["500 In-Domain Queries Collected"]
 
