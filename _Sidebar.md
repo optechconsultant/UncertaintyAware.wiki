@@ -29,7 +29,7 @@
 * [PASS / REVIEW / FLAG](Module-2-Adaptive-Flagging-Confidence-band-policy)
 * [Drift Detection](Module-2-Adaptive-Flagging-Rolling-window-policy)
 * [Recalibration Trigger](Module-2-Adaptive-Flagging-ACI-Recalibrator)
-
+* [KS Drift‐Detector](KS Drift‐Detector)
 
 ### Module 3 — Provenance Logger
 * [Overview](Module-3-Provenance-Logger-Overview)
