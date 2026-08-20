@@ -11,5 +11,5 @@ Every 100 queries:
             POST /api/state/drift with alert
         Reset counter to 0
 5.	Initially I will be having 500 validation Questions whose outcome is already known .
-6.	Using those 500 questions I will calculate the flag_rate using the formula: live_flag_rate = flags_seen / 100
+6.	Using those 500 questions I will calculate the flag_rate using the formula: live_flag_rate = flags_seen / 500
 
