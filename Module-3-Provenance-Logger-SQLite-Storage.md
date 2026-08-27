@@ -24,13 +24,13 @@ alerts | One row per failure-analyser alert, referencing the topic and time wind
 </body>
 </html># SQLite Storage
 
-S3 persists events in a single SQLite database rather than plain log files, so that the query and trend functions in the  can be answered quickly even as the log grows to tens of thousands of records.
+S3 persists events in a single SQLite database rather than plain log files, so that the query and trend functions in the [[Logging Contract](https://claude.ai/chat/logging-contract.md)](./logging-contract.md) can be answered quickly even as the log grows to tens of thousands of records.
 
 ## Table design
 
 | Table | Purpose | Indices |
 |---|---|---|
-| `events` | One row per inference, matching the  | `topic`, `timestamp`, `decision`, `non_conformity_score` |
+| `events` | One row per inference, matching the [[Event Schema](https://claude.ai/chat/event-schema.md)](./event-schema.md). | `topic`, `timestamp`, `decision`, `non_conformity_score` |
 | `alerts` | One row per failure-analyser alert, referencing the topic and time window that triggered it. | `topic`, `created_at` |
 
 The four indices on `events` mirror the four ways the dashboard and analyser actually query the table — by topic, by time range, by decision type, and by score band — so no query needs a full table scan as the log grows.
@@ -47,3 +47,6 @@ flowchart TD
 ```
 
 Because a filesystem rename is atomic, there is no possible interruption point at which a reader can observe a record that is neither fully absent nor fully present.
+
+---
+⬅ [[Event Schema](https://claude.ai/chat/event-schema.md)](./event-schema.md) &nbsp;&nbsp;|&nbsp;&nbsp; [[Provenance Requirements →](https://claude.ai/chat/provenance-requirements.md)](./provenance-requirements.md)
