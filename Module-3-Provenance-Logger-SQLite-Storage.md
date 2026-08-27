@@ -20,7 +20,7 @@ alerts | One row per failure-analyser alert, referencing the topic and time wind
 </code></pre>
 <p>Because a filesystem rename is atomic, there is no possible interruption point at which a reader can observe a record that is neither fully absent nor fully present.</p>
 <hr>
-</body></html><!--EndFragment-->
+<p>⬅ <a href="https://claude.ai/chat/event-schema.md">Event Schema</a> &nbsp;&nbsp;|&nbsp;&nbsp; <a href="https://claude.ai/chat/provenance-requirements.md">Provenance Requirements →</a></p></body></html><!--EndFragment-->
 </body>
 </html># SQLite Storage
 
