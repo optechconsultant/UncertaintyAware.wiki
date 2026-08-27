@@ -230,16 +230,11 @@ flowchart TD
     RWD --> RD{Rolling Window<br/>Drift?}
     KS --> KD{KS Drift?}
 
-    RD -->|NO| COMBINE[Combine Drift Status]
-    RD -->|YES| COMBINE
+    RD --> COMBINE{Any Drift?}
+    KD --> COMBINE
 
-    KD -->|NO| COMBINE
-    KD -->|YES| COMBINE
-
-    COMBINE --> STATUS{Any Drift?}
-
-    STATUS -->|NO| FINAL[Final Decision]
-    STATUS -->|YES| FLAG[FLAG + DRIFT]
+    COMBINE -->|NO| FINAL[Final Decision]
+    COMBINE -->|YES| FLAG[FLAG + DRIFT]
 
     DEC --> FINAL
 ```
