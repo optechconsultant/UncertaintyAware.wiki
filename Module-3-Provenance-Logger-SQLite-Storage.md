@@ -1,52 +1,49 @@
 <html>
 <body>
-<!--StartFragment--><html><head></head><body><h1>SQLite Storage</h1>
-<p>S3 persists events in a single SQLite database rather than plain log files, so that the query and trend functions in the <a href="https://claude.ai/chat/logging-contract.md">Logging Contract</a> can be answered quickly even as the log grows to tens of thousands of records.</p>
-<h2>Table design</h2>
-
+<!--StartFragment--><html><head></head><body><h1>SQLite Storage</h1><p>S3 persists events in a single SQLite database rather than plain log files. This allows the dashboard and failure analyser to query events and calculate trends efficiently, even as the database grows to tens of thousands of records.</p><h2>Table design</h2>
 Table | Purpose | Indices
 -- | -- | --
 events | One row per inference, matching the Event Schema. | topic, timestamp, decision, non_conformity_score
 alerts | One row per failure-analyser alert, referencing the topic and time window that triggered it. | topic, created_at
 
+<p>The indices on <code inline="">events</code> correspond to the main query patterns used by the dashboard and analyser: filtering by topic, time range, decision type, and non-conformity score. This avoids unnecessary full-table scans as the event log grows.</p><h2>Atomic write protocol</h2><p>SQLite uses transactions to ensure that an event is written atomically. A reader will never observe a partially written database row.</p><p>Each event write follows this protocol:</p><pre><code class="language-mermaid">flowchart TD
+    A["1. Begin SQLite transaction"] --&gt; B["2. Insert the complete event into events"]
+    B --&gt; C["3. Commit the transaction"]
+    C --&gt; D["4. Readers see the event only after commit"]
 
-<p>The four indices on <code>events</code> mirror the four ways the dashboard and analyser actually query the table — by topic, by time range, by decision type, and by score band — so no query needs a full table scan as the log grows.</p>
-<h2>Atomic write protocol</h2>
-<p>A single event write can be interrupted by a crash or a power loss halfway through. To guarantee no reader ever sees a half-written record, every write follows a strict rename protocol rather than an in-place update:</p>
-<pre><code class="language-mermaid">flowchart TD
-    A["1. Serialise the event and write it\nto a temporary file tagged INPROGRESS"] --&gt; B["2. Flush and fsync the\ntemporary file to disk"]
-    B --&gt; C["3. Atomically rename it to DONE\nand insert the row into events"]
-    C --&gt; D["4. Any reader only ever\nsees files tagged DONE"]
-</code></pre>
-<p>Because a filesystem rename is atomic, there is no possible interruption point at which a reader can observe a record that is neither fully absent nor fully present.</p>
-<hr>
-<p>⬅ <a href="https://claude.ai/chat/event-schema.md">Event Schema</a> &nbsp;&nbsp;|&nbsp;&nbsp; <a href="https://claude.ai/chat/provenance-requirements.md">Provenance Requirements →</a></p></body></html><!--EndFragment-->
+</code></pre><p>If the process crashes or power is lost before the transaction is committed, SQLite rolls back the incomplete transaction. If the commit succeeds, the complete event becomes visible to readers.</p><p>This provides the required atomicity without maintaining separate <code inline="">INPROGRESS</code> and <code inline="">DONE</code> files.</p><hr><p>⬅ <a href="https://claude.ai/chat/event-schema.md">Event Schema</a> | <a href="https://claude.ai/chat/provenance-requirements.md">Provenance Requirements →</a></p></body></html><!--EndFragment-->
 </body>
 </html># SQLite Storage
 
-S3 persists events in a single SQLite database rather than plain log files, so that the query and trend functions in the [[Logging Contract](https://claude.ai/chat/logging-contract.md)](./logging-contract.md) can be answered quickly even as the log grows to tens of thousands of records.
+S3 persists events in a single SQLite database rather than plain log files. This allows the dashboard and failure analyser to query events and calculate trends efficiently, even as the database grows to tens of thousands of records.
 
 ## Table design
 
-| Table | Purpose | Indices |
-|---|---|---|
-| `events` | One row per inference, matching the [[Event Schema](https://claude.ai/chat/event-schema.md)](./event-schema.md). | `topic`, `timestamp`, `decision`, `non_conformity_score` |
-| `alerts` | One row per failure-analyser alert, referencing the topic and time window that triggered it. | `topic`, `created_at` |
+| Table    | Purpose                                                                                      | Indices                                                  |
+| -------- | -------------------------------------------------------------------------------------------- | -------------------------------------------------------- |
+| `events` | One row per inference, matching the [[Event Schema](https://claude.ai/chat/event-schema.md)](https://claude.ai/chat/event-schema.md).  | `topic`, `timestamp`, `decision`, `non_conformity_score` |
+| `alerts` | One row per failure-analyser alert, referencing the topic and time window that triggered it. | `topic`, `created_at`                                    |
 
-The four indices on `events` mirror the four ways the dashboard and analyser actually query the table — by topic, by time range, by decision type, and by score band — so no query needs a full table scan as the log grows.
+The indices on `events` correspond to the main query patterns used by the dashboard and analyser: filtering by topic, time range, decision type, and non-conformity score. This avoids unnecessary full-table scans as the event log grows.
 
 ## Atomic write protocol
 
-A single event write can be interrupted by a crash or a power loss halfway through. To guarantee no reader ever sees a half-written record, every write follows a strict rename protocol rather than an in-place update:
+SQLite uses transactions to ensure that an event is written atomically. A reader will never observe a partially written database row.
+
+Each event write follows this protocol:
 
 ```mermaid
 flowchart TD
-    A["1. Serialise the event and write it\nto a temporary file tagged INPROGRESS"] --> B["2. Flush and fsync the\ntemporary file to disk"]
-    B --> C["3. Atomically rename it to DONE\nand insert the row into events"]
-    C --> D["4. Any reader only ever\nsees files tagged DONE"]
+    A["1. Begin SQLite transaction"] --> B["2. Insert the complete event into events"]
+    B --> C["3. Commit the transaction"]
+    C --> D["4. Readers see the event only after commit"]
+
 ```
 
-Because a filesystem rename is atomic, there is no possible interruption point at which a reader can observe a record that is neither fully absent nor fully present.
+If the process crashes or power is lost before the transaction is committed, SQLite rolls back the incomplete transaction. If the commit succeeds, the complete event becomes visible to readers.
+
+This provides the required atomicity without maintaining separate `INPROGRESS` and `DONE` files.
 
 ---
-⬅ [[Event Schema](https://claude.ai/chat/event-schema.md)](./event-schema.md) &nbsp;&nbsp;|&nbsp;&nbsp; [[Provenance Requirements →](https://claude.ai/chat/provenance-requirements.md)](./provenance-requirements.md)
+
+⬅ [[Event Schema](https://claude.ai/chat/event-schema.md)](https://claude.ai/chat/event-schema.md)   |   [[Provenance Requirements →](https://claude.ai/chat/provenance-requirements.md)](https://claude.ai/chat/provenance-requirements.md)
